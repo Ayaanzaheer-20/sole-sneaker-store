@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { MAX_CART_ITEM_QUANTITY } from '../../context/CartContext.jsx'
 import { formatCurrency } from '../../utils/formatCurrency.js'
 
 function CartItem({ item, onRemove, onIncrease, onDecrease }) {
@@ -31,6 +32,7 @@ function CartItem({ item, onRemove, onIncrease, onDecrease }) {
           <span aria-live="polite">{item.quantity}</span>
           <button
             aria-label={`Increase ${item.name} quantity`}
+            disabled={item.quantity >= MAX_CART_ITEM_QUANTITY}
             onClick={() => onIncrease(itemKey)}
             type="button"
           >

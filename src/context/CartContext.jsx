@@ -3,13 +3,19 @@ import { CartContext } from './contexts.js'
 import { readStoredItems } from '../utils/readStoredItems.js'
 
 const CART_STORAGE_KEY = 'sole-cart'
+const MAX_CART_ITEM_QUANTITY = 10
 
 function getItemKey(item) {
   return item.cartItemId || `${item.id}-${item.size || 'default'}`
 }
 
 function CartProvider({ children }) {
-  const [items, setItems] = useState(() => readStoredItems(CART_STORAGE_KEY))
+  const [items, setItems] = useState(() =>
+    readStoredItems(CART_STORAGE_KEY).map((item) => ({
+      ...item,
+      quantity: Math.min(item.quantity, MAX_CART_ITEM_QUANTITY),
+    })),
+  )
 
   useEffect(() => {
     window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items))
@@ -26,9 +32,19 @@ function CartProvider({ children }) {
           )
 
           if (existingItem) {
+            if (existingItem.quantity >= MAX_CART_ITEM_QUANTITY) {
+              return currentItems
+            }
+
             return currentItems.map((currentItem) =>
               getItemKey(currentItem) === cartItemId
-                ? { ...currentItem, quantity: currentItem.quantity + 1 }
+                ? {
+                    ...currentItem,
+                    quantity: Math.min(
+                      currentItem.quantity + 1,
+                      MAX_CART_ITEM_QUANTITY,
+                    ),
+                  }
                 : currentItem,
             )
           }
@@ -43,7 +59,13 @@ function CartProvider({ children }) {
         setItems((currentItems) =>
           currentItems.map((item) =>
             getItemKey(item) === itemId
-              ? { ...item, quantity: item.quantity + 1 }
+              ? {
+                  ...item,
+                  quantity: Math.min(
+                    item.quantity + 1,
+                    MAX_CART_ITEM_QUANTITY,
+                  ),
+                }
               : item,
           ),
         )
@@ -74,4 +96,4 @@ function CartProvider({ children }) {
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
 
-export { CartProvider }
+export { CartProvider, MAX_CART_ITEM_QUANTITY }

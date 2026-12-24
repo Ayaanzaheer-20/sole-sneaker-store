@@ -2,6 +2,7 @@ import { Heart, ShoppingBag } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import ProductGrid from '../components/products/ProductGrid.jsx'
+import { MAX_CART_ITEM_QUANTITY } from '../context/CartContext.jsx'
 import products from '../data/products.js'
 import useCart from '../hooks/useCart.js'
 import useWishlist from '../hooks/useWishlist.js'
@@ -16,7 +17,7 @@ function ProductDetails() {
     size: '',
     added: false,
   })
-  const { addItem } = useCart()
+  const { items: cartItems, addItem } = useCart()
   const { items: wishlistItems, toggleItem } = useWishlist()
 
   if (!product) {
@@ -37,6 +38,11 @@ function ProductDetails() {
       : product.images[0]
   const selectedSize =
     selection.productId === product.id ? selection.size : ''
+  const selectedCartItem = cartItems.find(
+    (item) => item.id === product.id && item.size === selectedSize,
+  )
+  const isAtQuantityLimit =
+    selectedCartItem?.quantity >= MAX_CART_ITEM_QUANTITY
   const addedToCart =
     selection.productId === product.id && selection.added
   const isWishlisted = wishlistItems.some((item) => item.id === product.id)
@@ -54,7 +60,7 @@ function ProductDetails() {
   ].slice(0, 4)
 
   function handleAddToCart() {
-    if (!selectedSize) return
+    if (!selectedSize || isAtQuantityLimit) return
 
     addItem(product, selectedSize)
     setSelection((currentSelection) => ({
@@ -146,12 +152,16 @@ function ProductDetails() {
 
           <button
             className="button button-dark product-add-button"
-            disabled={!selectedSize}
+            disabled={!selectedSize || isAtQuantityLimit}
             onClick={handleAddToCart}
             type="button"
           >
             <ShoppingBag aria-hidden="true" size={17} />
-            {addedToCart ? 'Added to bag' : 'Add to bag'}
+            {isAtQuantityLimit
+              ? 'Maximum quantity reached'
+              : addedToCart
+                ? 'Added to bag'
+                : 'Add to bag'}
           </button>
           <button
             aria-pressed={isWishlisted}
@@ -167,8 +177,10 @@ function ProductDetails() {
             {isWishlisted ? 'Saved to wishlist' : 'Add to wishlist'}
           </button>
           <p aria-live="polite" className="product-selection-note">
-            {addedToCart
-              ? `${product.name}, size ${selectedSize}, is in your bag.`
+            {isAtQuantityLimit
+              ? `Maximum of ${MAX_CART_ITEM_QUANTITY} for this item is in your bag.`
+              : addedToCart
+                ? `${product.name}, size ${selectedSize}, is in your bag.`
               : selectedSize
                 ? `Selected size: ${selectedSize}`
                 : 'Select a size to add this pair to your bag.'}
