@@ -18,7 +18,12 @@ function ProductCard({
           className="product-image-link"
           to={`/products/${product.id}`}
         >
-          <img alt={product.name} className="product-image" loading="lazy" src={product.image} />
+          <img
+            alt={product.name}
+            className={`product-image${product.cardImageFit === 'contain' ? ' product-image--contain' : ''}${product.cardImageFlipped ? ' product-image--flipped' : ''}${product.cardImageZoomed ? ' product-image--zoomed' : ''}`}
+            loading="lazy"
+            src={product.image}
+          />
         </Link>
         {product.badge && <span className="product-badge">{product.badge}</span>}
         <button

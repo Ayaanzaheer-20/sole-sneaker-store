@@ -80,8 +80,8 @@ function Navbar() {
         <NavLink onClick={() => setMobileMenuOpen(false)} to="/shop">
           Shop
         </NavLink>
-        <NavLink onClick={() => setMobileMenuOpen(false)} to="/shop?category=running-shoes">
-          Running
+        <NavLink onClick={() => setMobileMenuOpen(false)} to="/#categories">
+          Categories
         </NavLink>
         <NavLink onClick={() => setMobileMenuOpen(false)} to="/about">
           Our story

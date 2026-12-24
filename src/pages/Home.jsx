@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import CategorySpotlight from '../components/home/CategorySpotlight.jsx'
 import Hero from '../components/home/Hero.jsx'
 import ParticleLogo from '../components/home/ParticleLogo.jsx'
@@ -10,11 +11,18 @@ import useCart from '../hooks/useCart.js'
 import useWishlist from '../hooks/useWishlist.js'
 
 function Home() {
+  const { hash } = useLocation()
   const { addItem } = useCart()
   const { items: wishlistItems, toggleItem } = useWishlist()
   const wishlistIds = wishlistItems.map((item) => item.id)
   const arrivals = products.filter((product) => product.badge).slice(0, 4)
   const bestSellers = products.filter((product) => product.bestSeller).slice(0, 3)
+
+  useEffect(() => {
+    if (hash === '#categories') {
+      document.getElementById('categories')?.scrollIntoView()
+    }
+  }, [hash])
 
   return (
     <>

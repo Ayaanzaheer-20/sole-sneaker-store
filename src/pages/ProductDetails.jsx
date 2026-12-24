@@ -69,7 +69,20 @@ function ProductDetails() {
       <div className="product-detail-layout">
         <div className="product-gallery">
           <div className="product-gallery-main">
-            <img alt={product.name} src={selectedImage || product.image} />
+            <img
+              alt={product.name}
+              className={
+                [
+                  product.cardImageFit === 'contain' &&
+                    'product-gallery-image--contain',
+                  product.cardImageFlipped && 'product-gallery-image--flipped',
+                  product.cardImageZoomed && 'product-gallery-image--zoomed',
+                ]
+                  .filter(Boolean)
+                  .join(' ')
+              }
+              src={selectedImage || product.image}
+            />
           </div>
           <div aria-label={`${product.name} images`} className="product-gallery-thumbnails">
             {product.images.map((image, index) => (

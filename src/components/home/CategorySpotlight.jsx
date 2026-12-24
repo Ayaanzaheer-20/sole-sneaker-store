@@ -2,7 +2,11 @@ import { Link } from 'react-router-dom'
 
 function CategorySpotlight({ categories = [] }) {
   return (
-    <section aria-labelledby="category-spotlight-title" className="category-spotlight">
+    <section
+      aria-labelledby="category-spotlight-title"
+      className="category-spotlight"
+      id="categories"
+    >
       <div className="section-heading category-heading">
         <p className="eyebrow">Find your form</p>
         <h2 id="category-spotlight-title">THE COLLECTION</h2>
