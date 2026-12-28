@@ -8,7 +8,7 @@
   --color-border: #ded8ce;
   --color-hero-text: #fff;
   --content-width: 1360px;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.3, 0.7, 0.3, 1);
   --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 

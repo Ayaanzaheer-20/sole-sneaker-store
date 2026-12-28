@@ -37,8 +37,6 @@ button {
   justify-content: space-between;
   padding: 0 max(28px, calc((100vw - var(--content-width)) / 2));
   border-bottom: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--color-background) 94%, transparent);
-  backdrop-filter: blur(16px);
 }
 
 .wordmark {
@@ -71,7 +69,7 @@ button {
   font-weight: 600;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  transition: color 180ms ease;
+  transition: color 180ms var(--ease-out);
 }
 
 .main-navigation a::after {
@@ -115,9 +113,6 @@ button {
   border-radius: 50%;
   background: transparent;
   cursor: pointer;
-  transition:
-    color 180ms ease,
-    background-color 180ms ease;
 }
 
 .header-icon-button:hover {
@@ -182,7 +177,7 @@ button {
   border-radius: 0;
   background: rgb(20 18 16 / 48%);
   cursor: default;
-  animation: backdrop-in 180ms ease both;
+  animation: backdrop-in 180ms var(--ease-out) both;
 }
 
 .cart-dropdown {
@@ -274,21 +269,90 @@ button {
   white-space: nowrap;
 }
 
-.cart-dropdown-item-size {
+.cart-size-selector {
+  position: relative;
+  width: fit-content;
+  margin-top: 5px;
+}
+
+.cart-page-item-info .cart-size-selector {
+  margin-top: 9px;
+}
+
+.cart-size-button,
+.cart-size-label {
   display: inline-flex;
-  margin: 5px 0 0;
-  padding: 4px 8px;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 5px 9px;
+  border: 0;
   border-radius: 999px;
   background: var(--color-secondary);
   color: var(--color-muted);
-  font-size: 0.64rem;
+  font-size: 0.72rem;
+}
+
+.cart-size-button {
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.cart-size-button:hover {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.cart-size-button svg {
+  transition: transform 160ms var(--ease-out);
+}
+
+.cart-size-button svg.is-open {
+  transform: rotate(180deg);
+}
+
+.cart-size-options {
+  display: flex;
+  max-width: 240px;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.cart-size-options button {
+  min-width: 34px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: 0.66rem;
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.cart-size-options button:hover:not(:disabled),
+.cart-size-options button.is-selected {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.cart-size-options button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
 }
 
 .cart-quantity-control {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 9px;
+  gap: 10px;
+  margin-top: 12px;
 }
 
 .cart-quantity-control button {
@@ -301,9 +365,9 @@ button {
   background: var(--color-background);
   cursor: pointer;
   transition:
-    background-color 160ms ease,
-    color 160ms ease,
-    border-color 160ms ease;
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out);
 }
 
 .cart-quantity-control button:hover:not(:disabled) {
@@ -495,9 +559,9 @@ button {
   letter-spacing: 0.11em;
   text-transform: uppercase;
   transition:
-    color 200ms ease,
-    background-color 200ms ease,
-    border-color 200ms ease,
+    color 200ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
     transform 200ms var(--ease-out);
 }
 
@@ -592,7 +656,7 @@ button {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.06em;
-  transition: gap 180ms ease;
+  transition: gap 180ms var(--ease-out);
 }
 
 .underlined-link:hover {
@@ -607,6 +671,11 @@ button {
 
 .product-card {
   min-width: 0;
+  transition: transform 420ms var(--ease-out);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
 }
 
 .product-card-visual {
@@ -614,6 +683,11 @@ button {
   overflow: hidden;
   border-radius: 16px;
   background: #fff;
+  transition: box-shadow 420ms var(--ease-out);
+}
+
+.product-card:hover .product-card-visual {
+  box-shadow: 0 12px 28px rgb(28 24 20 / 9%);
 }
 
 .product-image-link {
@@ -626,7 +700,7 @@ button {
   width: 100%;
   aspect-ratio: 0.93;
   object-fit: cover;
-  transition: transform 650ms var(--ease-out);
+  transition: transform 780ms var(--ease-out);
 }
 
 .product-image--contain {
@@ -635,7 +709,7 @@ button {
 }
 
 .product-card:hover .product-image {
-  transform: scale(1.045);
+  transform: scale(1.075);
 }
 
 .product-image--flipped {
@@ -643,7 +717,7 @@ button {
 }
 
 .product-card:hover .product-image--flipped {
-  transform: scaleX(-1) scale(1.045);
+  transform: scaleX(-1) scale(1.075);
 }
 
 .product-image--zoomed {
@@ -651,7 +725,7 @@ button {
 }
 
 .product-card:hover .product-image--zoomed {
-  transform: scale(1.17);
+  transform: scale(1.21);
 }
 
 .product-badge {
@@ -682,8 +756,8 @@ button {
   color: var(--color-text);
   cursor: pointer;
   transition:
-    color 180ms ease,
-    transform 180ms ease;
+    color 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
 }
 
 .wishlist-button:hover,
@@ -717,9 +791,9 @@ button {
   opacity: 0;
   transform: translateY(8px);
   transition:
-    opacity 200ms ease,
+    opacity 240ms var(--ease-out),
     transform 200ms var(--ease-out),
-    background-color 180ms ease;
+    background-color 220ms var(--ease-out);
 }
 
 .product-card:hover .quick-add-button,
@@ -872,7 +946,7 @@ button {
 
 .category-overlay {
   background: linear-gradient(0deg, rgb(20 18 16 / 67%), transparent 62%);
-  transition: background 250ms ease;
+  transition: background 250ms var(--ease-out);
 }
 
 .category-link:hover .category-overlay {
@@ -912,7 +986,7 @@ button {
   opacity: 0;
   transform: translate(-5px, 5px);
   transition:
-    opacity 180ms ease,
+    opacity 180ms var(--ease-out),
     transform 180ms var(--ease-out);
 }
 
@@ -992,9 +1066,9 @@ button {
   border: 1px solid var(--color-border);
   border-radius: 50%;
   transition:
-    color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease;
+    color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
 }
 
 .social-links a:hover {
@@ -1024,7 +1098,7 @@ button {
   gap: 4px;
   color: var(--color-muted);
   font-size: 0.78rem;
-  transition: color 180ms ease;
+  transition: color 180ms var(--ease-out);
 }
 
 .footer-column a:hover {
@@ -1718,9 +1792,9 @@ button {
   cursor: pointer;
   font-size: 0.74rem;
   transition:
-    border-color 150ms ease,
-    background-color 150ms ease,
-    color 150ms ease;
+    border-color 150ms var(--ease-out),
+    background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
 }
 
 .size-options button:hover,
@@ -1822,16 +1896,6 @@ button {
   margin: 0;
   font-size: 1rem;
   font-weight: 550;
-}
-
-.cart-page-item-size {
-  display: inline-flex;
-  margin: 9px 0 0;
-  padding: 5px 9px;
-  border-radius: 999px;
-  background: var(--color-secondary);
-  color: var(--color-muted);
-  font-size: 0.72rem;
 }
 
 .cart-page-item-info .cart-quantity-control {
@@ -2311,7 +2375,7 @@ button {
   }
 
   .cart-quantity-control {
-    gap: 5px;
+    gap: 8px;
   }
 
   .cart-page-item-info .cart-quantity-control button {

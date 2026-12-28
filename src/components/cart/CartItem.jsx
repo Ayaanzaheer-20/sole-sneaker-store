@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { MAX_CART_ITEM_QUANTITY } from '../../context/CartContext.jsx'
+import CartSizeSelector from './CartSizeSelector.jsx'
 import { formatCurrency } from '../../utils/formatCurrency.js'
 
 function CartItem({ item, onRemove, onIncrease, onDecrease }) {
@@ -19,11 +20,10 @@ function CartItem({ item, onRemove, onIncrease, onDecrease }) {
         <h2>
           <Link to={`/products/${item.id}`}>{item.name}</Link>
         </h2>
-        <p className="cart-page-item-size">Size: {item.size || 'Not selected'}</p>
+        <CartSizeSelector item={item} />
         <div className="cart-quantity-control">
           <button
             aria-label={`Decrease ${item.name} quantity`}
-            disabled={item.quantity <= 1}
             onClick={() => onDecrease(itemKey)}
             type="button"
           >

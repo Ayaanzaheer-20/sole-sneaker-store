@@ -1,6 +1,7 @@
 import { ArrowRight, Minus, Plus, ShoppingBag, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { MAX_CART_ITEM_QUANTITY } from '../../context/CartContext.jsx'
+import CartSizeSelector from './CartSizeSelector.jsx'
 import { formatCurrency } from '../../utils/formatCurrency.js'
 
 function CartDropdown({
@@ -51,7 +52,10 @@ function CartDropdown({
           <>
             <div className="cart-dropdown-items">
               {items.map((item) => (
-                <article className="cart-dropdown-item" key={item.id}>
+                <article
+                  className="cart-dropdown-item"
+                  key={item.cartItemId || item.id}
+                >
                   <Link
                     aria-label={`View ${item.name}`}
                     className="cart-dropdown-image"
@@ -68,16 +72,13 @@ function CartDropdown({
                     <Link onClick={onClose} to={`/products/${item.id}`}>
                       {item.name}
                     </Link>
-                    {item.size && (
-                      <p className="cart-dropdown-item-size">{item.size}</p>
-                    )}
+                    <CartSizeSelector item={item} />
                     <div
                       aria-label={`Quantity for ${item.name}`}
                       className="cart-quantity-control"
                     >
                       <button
                         aria-label={`Decrease ${item.name} quantity`}
-                        disabled={item.quantity <= 1}
                         onClick={() => onDecrement(item.cartItemId || item.id)}
                         type="button"
                       >

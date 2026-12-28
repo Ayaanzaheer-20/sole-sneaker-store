@@ -13,6 +13,7 @@ function CartProvider({ children }) {
   const [items, setItems] = useState(() =>
     readStoredItems(CART_STORAGE_KEY).map((item) => ({
       ...item,
+      cartItemId: item.cartItemId || `${item.id}-${item.size || 'default'}`,
       quantity: Math.min(item.quantity, MAX_CART_ITEM_QUANTITY),
     })),
   )
@@ -71,18 +72,79 @@ function CartProvider({ children }) {
         )
       },
       decrementItem(itemId) {
-        setItems((currentItems) =>
-          currentItems.map((item) =>
-            getItemKey(item) === itemId
-              ? { ...item, quantity: Math.max(1, item.quantity - 1) }
+        setItems((currentItems) => {
+          const itemToUpdate = currentItems.find(
+            (item) => getItemKey(item) === itemId,
+          )
+
+          if (!itemToUpdate) return currentItems
+          if (itemToUpdate.quantity <= 1) {
+            return currentItems.filter((item) => item !== itemToUpdate)
+          }
+
+          return currentItems.map((item) =>
+            item === itemToUpdate
+              ? { ...item, quantity: item.quantity - 1 }
               : item,
-          ),
+          )
+        })
+      },
+      updateItemSize(itemId, size) {
+        const itemToUpdate = items.find(
+          (item) => getItemKey(item) === itemId,
         )
+
+        if (!itemToUpdate || itemToUpdate.size === size) return
+
+        const itemKey = getItemKey(itemToUpdate)
+        const existingItem = items.find(
+          (item) =>
+            item !== itemToUpdate &&
+            item.id === itemToUpdate.id &&
+            item.size === size,
+        )
+
+        if (
+          existingItem &&
+          existingItem.quantity + itemToUpdate.quantity >
+            MAX_CART_ITEM_QUANTITY
+        ) {
+          return
+        }
+
+        setItems((currentItems) => {
+          if (existingItem) {
+            const existingItemKey = getItemKey(existingItem)
+
+            return currentItems.flatMap((item) => {
+              if (getItemKey(item) === itemKey) return []
+              if (getItemKey(item) === existingItemKey) {
+                return [
+                  {
+                    ...item,
+                    quantity: item.quantity + itemToUpdate.quantity,
+                  },
+                ]
+              }
+              return [item]
+            })
+          }
+
+          return currentItems.map((item) =>
+            getItemKey(item) === itemKey
+              ? {
+                  ...item,
+                  size,
+                  cartItemId: `${item.id}-${size || 'default'}`,
+                }
+              : item,
+          )
+        })
       },
       removeItem(itemId) {
         setItems((currentItems) =>
           currentItems.filter(
-            (item) => getItemKey(item) !== itemId && item.id !== itemId,
+            (item) => getItemKey(item) !== itemId,
           ),
         )
       },

@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import Footer from './components/common/Footer.jsx'
 import Navbar from './components/common/Navbar.jsx'
+import ScrollToTop from './components/common/ScrollToTop.jsx'
 import About from './pages/About.jsx'
 import Cart from './pages/Cart.jsx'
 import Checkout from './pages/Checkout.jsx'
@@ -13,6 +14,7 @@ import Wishlist from './pages/Wishlist.jsx'
 function App() {
   return (
     <div className="flex min-h-screen flex-col">
+      <ScrollToTop />
       <Navbar />
       <main className="mx-auto w-full flex-1">
         <Routes>
