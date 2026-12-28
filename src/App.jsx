@@ -12,9 +12,9 @@ import Wishlist from './pages/Wishlist.jsx'
 
 function App() {
   return (
-    <div className="app-shell">
+    <div className="flex min-h-screen flex-col">
       <Navbar />
-      <main className="main-content">
+      <main className="mx-auto w-full flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/shop" element={<Shop />} />
