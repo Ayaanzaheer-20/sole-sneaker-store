@@ -241,6 +241,17 @@ const zoomedProductImages = new Set([
   'adidas-spezial-womens',
   'nb-574-womens',
 ])
+export const newArrivalProductIds = [
+  'nike-air-force-1',
+  'puma-rsx-effect',
+  'adidas-samba-og',
+  'nb-9060',
+  'asics-gel-1130',
+  'nike-dunk-low',
+  'puma-palermo',
+  'adidas-gazelle',
+]
+const newArrivalProductIdSet = new Set(newArrivalProductIds)
 
 const products = catalog.map(
   ([id, brand, name, price, category, color, bestSeller], index) => {
@@ -265,7 +276,7 @@ const products = catalog.map(
       gender,
       sourceUrl: brandWebsites[brand],
       createdAt: new Date(Date.UTC(2026, 11, 23 - index)).toISOString(),
-      badge: index < 6 ? 'New' : undefined,
+      badge: newArrivalProductIdSet.has(id) ? 'New' : undefined,
       sizes,
       image,
       cardImageFit: localImages[id] ? 'contain' : 'cover',
