@@ -13,7 +13,6 @@ function ProductDetails() {
   const product = products.find((item) => item.id === productId)
   const [selection, setSelection] = useState({
     productId: '',
-    image: '',
     size: '',
     added: false,
   })
@@ -32,10 +31,6 @@ function ProductDetails() {
     )
   }
 
-  const selectedImage =
-    selection.productId === product.id
-      ? selection.image || product.images[0]
-      : product.images[0]
   const selectedSize =
     selection.productId === product.id ? selection.size : ''
   const selectedCartItem = cartItems.find(
@@ -87,28 +82,8 @@ function ProductDetails() {
                   .filter(Boolean)
                   .join(' ')
               }
-              src={selectedImage || product.image}
+              src={product.image}
             />
-          </div>
-          <div aria-label={`${product.name} images`} className="product-gallery-thumbnails">
-            {product.images.map((image, index) => (
-              <button
-                aria-label={`View ${product.name} image ${index + 1}`}
-                aria-pressed={selectedImage === image}
-                className={selectedImage === image ? 'is-selected' : ''}
-                key={`${product.id}-${image}`}
-                onClick={() =>
-                  setSelection((currentSelection) => ({
-                    ...currentSelection,
-                    productId: product.id,
-                    image,
-                  }))
-                }
-                type="button"
-              >
-                <img alt="" loading="lazy" src={image} />
-              </button>
-            ))}
           </div>
         </div>
 

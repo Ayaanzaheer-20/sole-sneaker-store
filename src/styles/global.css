@@ -1815,33 +1815,6 @@ button {
   transform: scale(1.12);
 }
 
-.product-gallery-thumbnails {
-  display: flex;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-.product-gallery-thumbnails button {
-  width: 82px;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background: var(--color-secondary);
-  cursor: pointer;
-}
-
-.product-gallery-thumbnails button.is-selected {
-  border-color: var(--color-accent);
-}
-
-.product-gallery-thumbnails img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-
 .product-detail-info {
   padding-top: 7px;
 }
@@ -2421,10 +2394,6 @@ button {
 
   .product-gallery-main img {
     aspect-ratio: 1.08;
-  }
-
-  .product-gallery-thumbnails button {
-    width: 66px;
   }
 
   .product-detail-info {
