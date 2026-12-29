@@ -13,21 +13,19 @@ function Hero() {
       <div className="hero-image-shade" />
       <ParticleWave />
       <div className="hero-copy">
-        <p className="eyebrow">A considered collection / 2026</p>
-        <h1 id="hero-title">FIND YOUR NEXT STEP.</h1>
+        <h1 id="hero-title">SNEAKERS FOR EVERY NEXT STEP.</h1>
         <p className="hero-subtitle">
-          Elevated essentials for wherever the day takes you.
+          Everyday comfort, considered design.
         </p>
         <div className="hero-actions">
-          <Link className="button button-dark" to="/shop">
-            Shop sneakers <span aria-hidden="true">↗</span>
+          <Link className="button button-dark home-transparent-button hero-shop-button" to="/shop">
+            Shop sneakers
           </Link>
-          <Link className="button button-light" to="/shop?category=running-shoes">
-            Explore running <span aria-hidden="true">↗</span>
+          <Link className="button button-light home-transparent-button" to="/shop?category=running-shoes">
+            Explore running
           </Link>
         </div>
       </div>
-      <p className="hero-caption">01 / STEP INTO SOMETHING BETTER</p>
     </section>
   )
 }

@@ -48,8 +48,8 @@ function Home() {
             <h2 id="arrivals-title">NEW ARRIVALS</h2>
             <p>New forms, familiar feeling. Meet your next everyday pair.</p>
           </div>
-          <Link className="button button-dark arrivals-view-all" to="/shop?category=new-arrivals">
-            View all arrivals <ArrowRight aria-hidden="true" size={16} />
+          <Link className="button button-dark home-transparent-button arrivals-view-all" to="/shop?category=new-arrivals">
+            View all arrivals
           </Link>
         </div>
         <ProductGrid

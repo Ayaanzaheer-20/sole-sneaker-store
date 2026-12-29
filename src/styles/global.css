@@ -591,6 +591,30 @@ button {
   color: #25231f;
 }
 
+.home-transparent-button {
+  background: transparent;
+}
+
+.hero-shop-button {
+  border-color: rgb(255 255 255 / 75%);
+}
+
+.home-transparent-button:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.arrivals-view-all.home-transparent-button {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.arrivals-view-all.home-transparent-button:hover {
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
 .hero-caption {
   position: absolute;
   z-index: 3;
