@@ -632,6 +632,138 @@ button {
   margin: 0 auto;
 }
 
+.featured-sneakers-section {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: clamp(48px, 5.5vw, 76px) max(32px, calc((100vw - var(--content-width)) / 2)) 54px;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.featured-sneakers-carousel {
+  height: clamp(500px, 54vw, 700px);
+  width: 100%;
+  overflow: hidden;
+}
+
+.circular-carousel-card-frame {
+  background: transparent;
+  box-shadow: none;
+}
+
+.circular-carousel-card-content {
+  overflow: hidden;
+  border-radius: inherit;
+  background: #fff;
+  box-shadow:
+    0 5px 13px rgb(0 0 0 / 16%),
+    0 16px 32px rgb(0 0 0 / var(--cc-shadow-alpha, 10%));
+  filter: brightness(var(--cc-card-brightness, 1));
+  transform: scale(var(--cc-card-scale, 1));
+  transition:
+    transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 400ms ease,
+    box-shadow 400ms ease;
+}
+
+.circular-carousel-root[data-card-hovered][data-draggable] {
+  cursor: grab;
+}
+
+.circular-carousel-root[data-card-hovered][data-dragging] {
+  cursor: grabbing;
+}
+
+.circular-carousel-controls {
+  position: absolute;
+  right: 0;
+  bottom: 12px;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.circular-carousel-controls > button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-card);
+  color: var(--color-accent);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.circular-carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.circular-carousel-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-border);
+  cursor: pointer;
+}
+
+.circular-carousel-dots button.is-active {
+  background: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circular-carousel-controls > button {
+    transition: none;
+  }
+}
+
+.featured-sneaker-details {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 118px;
+  padding: 8px 12px 0;
+  text-align: center;
+}
+
+.featured-sneaker-brand,
+.featured-sneaker-position {
+  color: var(--color-muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.featured-sneaker-details h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+}
+
+.featured-sneaker-price {
+  color: var(--color-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.featured-sneaker-position {
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
 .arrivals-section {
   padding-top: clamp(88px, 11vw, 148px);
   padding-bottom: clamp(60px, 7vw, 90px);
@@ -1359,6 +1491,23 @@ button {
     width: calc(100% - 40px);
   }
 
+  .featured-sneakers-section {
+    padding: 40px 20px 44px;
+  }
+
+  .featured-sneakers-carousel {
+    height: clamp(360px, 96vw, 460px);
+  }
+
+  .featured-sneaker-details {
+    min-height: 112px;
+  }
+
+  .featured-sneaker-brand,
+  .featured-sneaker-position {
+    font-size: 0.6rem;
+  }
+
   .arrivals-section {
     padding-top: 76px;
     padding-bottom: 54px;
@@ -1468,6 +1617,12 @@ button {
 
   .page-section {
     width: calc(100% - 40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circular-carousel-card-content {
+    transition: none;
   }
 }
 
