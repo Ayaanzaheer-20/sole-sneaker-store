@@ -30,7 +30,6 @@ function Home() {
     arrivalsPage * ARRIVALS_PER_PAGE,
     (arrivalsPage + 1) * ARRIVALS_PER_PAGE,
   )
-  const bestSellers = products.filter((product) => product.bestSeller).slice(0, 3)
 
   useEffect(() => {
     if (hash === '#categories') {
@@ -49,7 +48,7 @@ function Home() {
             <h2 id="arrivals-title">NEW ARRIVALS</h2>
             <p>New forms, familiar feeling. Meet your next everyday pair.</p>
           </div>
-          <Link className="underlined-link" to="/shop?category=new-arrivals">
+          <Link className="button button-dark arrivals-view-all" to="/shop?category=new-arrivals">
             View all arrivals <ArrowRight aria-hidden="true" size={16} />
           </Link>
         </div>
@@ -95,28 +94,6 @@ function Home() {
             />
           ))}
         </nav>
-      </section>
-
-      <section aria-labelledby="bestsellers-title" className="best-sellers-section">
-        <div className="best-sellers-intro">
-          <p className="eyebrow">The pairs you come back to</p>
-          <h2 id="bestsellers-title">
-            MADE TO MOVE
-            <br />
-            MADE TO LAST
-          </h2>
-           <Link className="button button-dark" to="/shop?category=best-sellers">
-            Shop best sellers <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-        <div className="best-sellers-products">
-          <ProductGrid
-            onAddToCart={addItem}
-            onWishlistToggle={toggleItem}
-            products={bestSellers}
-            wishlistIds={wishlistIds}
-          />
-        </div>
       </section>
 
       <CategorySpotlight categories={categories} />
