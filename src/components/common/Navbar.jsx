@@ -8,7 +8,7 @@ import {
   X,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import CartDropdown from '../cart/CartDropdown.jsx'
 import useCart from '../../hooks/useCart.js'
 import useTheme from '../../hooks/useTheme.js'
@@ -24,6 +24,8 @@ function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [query, setQuery] = useState('')
   const navigate = useNavigate()
+  const { key: locationKey } = useLocation()
+  const [previousLocationKey, setPreviousLocationKey] = useState(locationKey)
   const cartButtonRef = useRef(null)
   const {
     items: cartItems,
@@ -34,6 +36,13 @@ function Navbar() {
   const { items: wishlistItems } = useWishlist()
   const { theme, toggleTheme } = useTheme()
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0)
+
+  // Close the bag and menu on any navigation, including the Back button.
+  if (locationKey !== previousLocationKey) {
+    setPreviousLocationKey(locationKey)
+    setCartOpen(false)
+    setMobileMenuOpen(false)
+  }
 
   useEffect(() => {
     function updateScrolledState() {

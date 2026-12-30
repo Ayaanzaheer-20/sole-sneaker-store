@@ -1,5 +1,5 @@
 import { Heart } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { formatCurrency } from '../../utils/formatCurrency.js'
 import QuickAdd from './QuickAdd.jsx'
 
@@ -9,6 +9,10 @@ function ProductCard({
   onWishlistToggle,
   onAddToCart,
 }) {
+  const { pathname, search, state } = useLocation()
+  // Remember the shop filters so the product page can link back to them.
+  const shopSearch = pathname === '/shop' ? search : state?.shopSearch
+
   if (!product) return null
 
   return (
@@ -17,6 +21,7 @@ function ProductCard({
         <Link
           aria-label={`View ${product.name}`}
           className="product-image-link"
+          state={{ shopSearch }}
           to={`/products/${product.id}`}
         >
           <img
@@ -44,7 +49,9 @@ function ProductCard({
         <div className="product-info">
           <p className="product-brand">{product.brand}</p>
           <h3>
-            <Link to={`/products/${product.id}`}>{product.name}</Link>
+            <Link state={{ shopSearch }} to={`/products/${product.id}`}>
+              {product.name}
+            </Link>
           </h3>
           <p className="product-price">{formatCurrency(product.price)}</p>
         </div>

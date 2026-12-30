@@ -8,6 +8,12 @@ import useCart from '../hooks/useCart.js'
 import useWishlist from '../hooks/useWishlist.js'
 import { matchesSearch } from '../utils/matchesSearch.js'
 
+const shopCategories = [
+  { id: 'new-arrivals', slug: 'new-arrivals', name: 'New arrivals' },
+  { id: 'best-sellers', slug: 'best-sellers', name: 'Best sellers' },
+  ...categories,
+]
+
 function Shop() {
   const [searchParams, setSearchParams] = useSearchParams()
   const { addItem } = useCart()
@@ -20,6 +26,9 @@ function Shop() {
     color: searchParams.get('color') || '',
     maxPrice: Number(searchParams.get('maxPrice')) || maxPrice,
   }
+  const activeCategory = shopCategories.find(
+    (category) => category.slug === filters.category,
+  )
   const sort = searchParams.get('sort') || 'newest'
   const query = searchParams.get('q') || ''
   const brands = [...new Set(products.map((product) => product.brand))].sort()
@@ -72,12 +81,12 @@ function Shop() {
     <section className="shop-page">
       <div className="shop-page-heading">
         <p className="eyebrow">Find your everyday favourite</p>
-        <h1>Shop all</h1>
+        <h1>{activeCategory?.name || 'Shop all'}</h1>
         <p>Thoughtful design, made to move with you.</p>
       </div>
       <ProductFilters
         brands={brands}
-        categories={categories}
+        categories={shopCategories}
         colors={colors}
         filters={filters}
         maxPrice={maxPrice}

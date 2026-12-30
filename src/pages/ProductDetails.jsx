@@ -1,6 +1,6 @@
 import { Heart, ShoppingBag } from 'lucide-react'
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import ProductGrid from '../components/products/ProductGrid.jsx'
 import { MAX_CART_ITEM_QUANTITY } from '../context/CartContext.jsx'
 import products from '../data/products.js'
@@ -10,6 +10,7 @@ import { formatCurrency } from '../utils/formatCurrency.js'
 
 function ProductDetails() {
   const { productId } = useParams()
+  const { state } = useLocation()
   const product = products.find((item) => item.id === productId)
   const [selection, setSelection] = useState({
     productId: '',
@@ -88,7 +89,7 @@ function ProductDetails() {
         </div>
 
         <section aria-labelledby="product-detail-title" className="product-detail-info">
-          <Link className="product-back-link" to="/shop">
+          <Link className="product-back-link" to={`/shop${state?.shopSearch || ''}`}>
             ← Back to the collection
           </Link>
           <p className="eyebrow">{product.brand}</p>

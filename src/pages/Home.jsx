@@ -26,7 +26,7 @@ function Home() {
   const [arrivalsPage, setArrivalsPage] = useState(0)
   const [featuredIndex, setFeaturedIndex] = useState(0)
   const [featuredCardWidth, setFeaturedCardWidth] = useState(320)
-  const { hash } = useLocation()
+  const { hash, key: locationKey } = useLocation()
   const navigate = useNavigate()
   const { addItem } = useCart()
   const { items: wishlistItems, toggleItem } = useWishlist()
@@ -63,7 +63,7 @@ function Home() {
     if (hash === '#categories') {
       document.getElementById('categories')?.scrollIntoView()
     }
-  }, [hash])
+  }, [hash, locationKey])
 
   return (
     <>
