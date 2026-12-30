@@ -6,6 +6,7 @@ import categories from '../data/categories.js'
 import products from '../data/products.js'
 import useCart from '../hooks/useCart.js'
 import useWishlist from '../hooks/useWishlist.js'
+import { matchesSearch } from '../utils/matchesSearch.js'
 
 function Shop() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -35,15 +36,10 @@ function Shop() {
           product.category === filters.category ||
           (filters.category === 'new-arrivals' && product.badge) ||
           (filters.category === 'best-sellers' && product.bestSeller)
-        const matchesQuery =
-          !query.trim() ||
-          `${product.name} ${product.brand}`
-            .toLowerCase()
-            .includes(query.trim().toLowerCase())
 
         return (
           matchesCategory &&
-          matchesQuery &&
+          matchesSearch(product, query) &&
           (!filters.brand || product.brand === filters.brand) &&
           (!filters.size || product.sizes.includes(filters.size)) &&
           (!filters.color || product.color === filters.color) &&

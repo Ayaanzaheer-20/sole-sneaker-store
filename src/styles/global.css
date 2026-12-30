@@ -985,6 +985,7 @@ button {
 }
 
 .product-card:hover .quick-add-button,
+.quick-add-button.is-visible,
 .quick-add-button:focus-visible {
   opacity: 1;
   transform: translateY(0);
@@ -993,6 +994,52 @@ button {
 .quick-add-button:hover {
   background: var(--color-accent);
   color: #fff;
+}
+
+.quick-add-sizes {
+  position: absolute;
+  right: 12px;
+  bottom: 62px;
+  left: 12px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-card);
+  color: var(--color-text);
+}
+
+.quick-add-sizes p {
+  margin: 0 0 8px;
+  color: var(--color-muted);
+  font-size: 0.65rem;
+}
+
+.quick-add-sizes > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.quick-add-sizes button {
+  min-height: 34px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-background);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: 0.72rem;
+}
+
+.quick-add-sizes button:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.quick-add-sizes button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
 }
 
 .product-card-details {
@@ -1555,6 +1602,27 @@ button {
     font-size: 0.55rem;
     opacity: 1;
     transform: none;
+  }
+
+  .quick-add-sizes {
+    right: 7px;
+    bottom: 47px;
+    left: 7px;
+    padding: 6px;
+  }
+
+  .quick-add-sizes p {
+    margin-bottom: 4px;
+    font-size: 0.6rem;
+    line-height: 1.2;
+  }
+
+  .quick-add-sizes > div {
+    gap: 4px;
+  }
+
+  .quick-add-sizes button {
+    min-height: 27px;
   }
 
   .category-spotlight {

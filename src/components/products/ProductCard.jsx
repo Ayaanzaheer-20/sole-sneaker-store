@@ -1,6 +1,7 @@
-import { Heart, ShoppingBag } from 'lucide-react'
+import { Heart } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { formatCurrency } from '../../utils/formatCurrency.js'
+import QuickAdd from './QuickAdd.jsx'
 
 function ProductCard({
   product,
@@ -36,15 +37,7 @@ function ProductCard({
           <Heart aria-hidden="true" fill={isWishlisted ? 'currentColor' : 'none'} size={18} />
         </button>
         {onAddToCart && (
-          <button
-            aria-label={`Add ${product.name} to bag`}
-            className="quick-add-button"
-            onClick={() => onAddToCart(product, product.sizes?.[0])}
-            type="button"
-          >
-            <ShoppingBag aria-hidden="true" size={16} />
-            <span>Add to bag</span>
-          </button>
+          <QuickAdd onAddToCart={onAddToCart} product={product} />
         )}
       </div>
       <div className="product-card-details">

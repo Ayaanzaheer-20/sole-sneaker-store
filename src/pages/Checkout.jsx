@@ -1,5 +1,5 @@
 import { CheckCircle2 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import useCart from '../hooks/useCart.js'
 import { formatCurrency } from '../utils/formatCurrency.js'
@@ -29,6 +29,12 @@ function Checkout() {
     0,
   )
 
+  useEffect(() => {
+    if (completedOrder) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    }
+  }, [completedOrder])
+
   function updateField(event) {
     const { name, value } = event.target
     setForm((currentForm) => ({ ...currentForm, [name]: value }))
@@ -38,8 +44,8 @@ function Checkout() {
     event.preventDefault()
     setCompletedOrder({
       number: createOrderNumber(),
-      name: form.fullName,
-      email: form.email,
+      name: form.fullName.trim(),
+      email: form.email.trim(),
       total: subtotal,
     })
     clearCart()
@@ -97,7 +103,9 @@ function Checkout() {
                   minLength="2"
                   name="fullName"
                   onChange={updateField}
+                  pattern="\s*\S.*\S\s*"
                   required
+                  title="Enter your full name"
                   value={form.fullName}
                 />
               </label>
@@ -107,7 +115,9 @@ function Checkout() {
                   autoComplete="email"
                   name="email"
                   onChange={updateField}
+                  pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
                   required
+                  title="Enter an email address like name@example.com"
                   type="email"
                   value={form.email}
                 />
@@ -120,9 +130,9 @@ function Checkout() {
                   maxLength="10"
                   name="phone"
                   onChange={updateField}
-                  pattern="[0-9]{10}"
+                  pattern="[6-9][0-9]{9}"
                   required
-                  title="Enter a 10-digit phone number"
+                  title="Enter a 10-digit mobile number starting with 6, 7, 8 or 9"
                   value={form.phone}
                 />
               </label>
@@ -138,7 +148,9 @@ function Checkout() {
                   autoComplete="address-line1"
                   name="address"
                   onChange={updateField}
+                  pattern=".*\S.*"
                   required
+                  title="Enter your address"
                   value={form.address}
                 />
               </label>
@@ -157,7 +169,9 @@ function Checkout() {
                   autoComplete="address-level2"
                   name="city"
                   onChange={updateField}
+                  pattern=".*\S.*"
                   required
+                  title="Enter your city"
                   value={form.city}
                 />
               </label>
@@ -167,7 +181,9 @@ function Checkout() {
                   autoComplete="address-level1"
                   name="state"
                   onChange={updateField}
+                  pattern=".*\S.*"
                   required
+                  title="Enter your state"
                   value={form.state}
                 />
               </label>
@@ -179,9 +195,9 @@ function Checkout() {
                   maxLength="6"
                   name="pincode"
                   onChange={updateField}
-                  pattern="[0-9]{6}"
+                  pattern="[1-9][0-9]{5}"
                   required
-                  title="Enter a 6-digit PIN code"
+                  title="Enter a 6-digit PIN code that does not start with 0"
                   value={form.pincode}
                 />
               </label>
