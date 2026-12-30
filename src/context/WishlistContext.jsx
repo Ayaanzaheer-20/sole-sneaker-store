@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { WishlistContext } from './contexts.js'
 import { readStoredItems } from '../utils/readStoredItems.js'
+import { refreshStoredProducts } from '../utils/refreshStoredProducts.js'
 
 const WISHLIST_STORAGE_KEY = 'sole-wishlist'
 
 function WishlistProvider({ children }) {
   const [items, setItems] = useState(() =>
-    readStoredItems(WISHLIST_STORAGE_KEY),
+    refreshStoredProducts(readStoredItems(WISHLIST_STORAGE_KEY)),
   )
 
   useEffect(() => {

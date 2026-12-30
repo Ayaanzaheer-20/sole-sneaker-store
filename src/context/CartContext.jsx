@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { CartContext } from './contexts.js'
 import { readStoredItems } from '../utils/readStoredItems.js'
+import { refreshStoredProducts } from '../utils/refreshStoredProducts.js'
 
 const CART_STORAGE_KEY = 'sole-cart'
 const MAX_CART_ITEM_QUANTITY = 10
@@ -11,7 +12,7 @@ function getItemKey(item) {
 
 function CartProvider({ children }) {
   const [items, setItems] = useState(() =>
-    readStoredItems(CART_STORAGE_KEY).map((item) => ({
+    refreshStoredProducts(readStoredItems(CART_STORAGE_KEY)).map((item) => ({
       ...item,
       cartItemId: item.cartItemId || `${item.id}-${item.size || 'default'}`,
       quantity: Math.min(item.quantity, MAX_CART_ITEM_QUANTITY),

@@ -253,7 +253,8 @@ button {
 .cart-dropdown-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  background: #fff;
+  object-fit: contain;
 }
 
 .cart-dropdown-item-info {
@@ -2054,7 +2055,8 @@ button {
   display: block;
   width: 100%;
   aspect-ratio: 1;
-  object-fit: cover;
+  background: #fff;
+  object-fit: contain;
 }
 
 .cart-page-item-info .product-brand {
@@ -2318,7 +2320,8 @@ button {
   width: 50px;
   height: 50px;
   border-radius: 9px;
-  object-fit: cover;
+  background: #fff;
+  object-fit: contain;
 }
 
 .checkout-order-item div {
